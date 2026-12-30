@@ -1,15 +1,16 @@
 // POST /api/sync  -> 触发 GitHub Actions 更新工作流
-const REPO = 'DowenAI/jasna-ltx-site';
+const DEFAULT_REPO = 'thedao666/jasna-ltx-site';
 const WF = 'sync.yml';
 
 export async function onRequestPost({ env }) {
   const token = env.GITHUB_TOKEN;
+  const repo = env.GITHUB_REPO || DEFAULT_REPO;
   if (!token) {
     return json({ ok: false, error: '服务器未配置 GITHUB_TOKEN' }, 500);
   }
   try {
     const r = await fetch(
-      `https://api.github.com/repos/${REPO}/actions/workflows/${WF}/dispatches`,
+      `https://api.github.com/repos/${repo}/actions/workflows/${WF}/dispatches`,
       {
         method: 'POST',
         headers: {
