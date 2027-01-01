@@ -1,6 +1,6 @@
-﻿# 数据文件：缓存 1 天，允许 stale-while-revalidate
+# 数据文件：缓存 5 分钟，避免长时间显示旧数据
 /data/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=300, must-revalidate
 
 /*.js
   Cache-Control: public, max-age=604800
@@ -9,4 +9,4 @@
   Cache-Control: public, max-age=604800
 
 /
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=300
