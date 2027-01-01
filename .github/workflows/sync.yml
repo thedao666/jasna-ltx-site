@@ -1,8 +1,8 @@
 name: 自动更新 Jasna-LTX 数据
 on:
   schedule:
-    # 半小时一次：兼顾及时性和对 JavDB 的请求压力
-    - cron: '*/30 * * * *'
+    # 半小时一次（避开整点/半点高峰，同时强制 GitHub 重新注册定时任务）
+    - cron: '7,37 * * * *'
   workflow_dispatch: {}
 
 permissions:
